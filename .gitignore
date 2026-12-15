@@ -1,0 +1,13 @@
+# Local and temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+secrets.*
+credentials.*

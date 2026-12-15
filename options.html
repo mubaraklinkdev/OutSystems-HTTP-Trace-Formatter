@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OutSystems HTTP Trace Formatter Settings</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; background: #f3f6fa; color: #172033; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 18px; }
+    main { width: min(760px, 100%); margin: 0 auto; padding: 26px; background: #fff; border: 1px solid #dbe3ee; border-radius: 14px; box-shadow: 0 12px 32px #0f172a12; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 28px 0 10px; font-size: 17px; }
+    p { color: #526077; line-height: 1.7; }
+    form { display: flex; gap: 10px; margin: 18px 0 8px; }
+    input { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid #b9c5d5; border-radius: 7px; direction: ltr; text-align: left; font: 14px Arial, sans-serif; }
+    button { border: 0; border-radius: 7px; padding: 10px 15px; background: #075985; color: #fff; font: 600 14px Arial, sans-serif; cursor: pointer; }
+    button:hover { background: #0369a1; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .site-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .site { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid #e0e7ef; border-radius: 8px; }
+    .host { direction: ltr; text-align: left; overflow-wrap: anywhere; font: 14px Consolas, monospace; }
+    .site-state { display: block; margin-top: 5px; color: #617086; font-size: 12px; }
+    .remove { flex: none; padding: 7px 10px; background: #b42318; }
+    .remove:hover { background: #912018; }
+    .empty { background: #f7f9fc; color: #617086; }
+    #status { min-height: 22px; margin: 8px 0; color: #176b3a; }
+    #status.error { color: #b42318; }
+    .note { padding: 12px 14px; border-radius: 8px; background: #eff6ff; color: #344d6e; font-size: 13px; }
+    @media (max-width: 560px) { body { padding: 14px 10px; } main { padding: 19px; } form { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>OutSystems Website Settings</h1>
+    <p>Add an OutSystems server to show the HTTP Trace formatter button on integration detail and error pages.</p>
+    <div class="note">HTTPS sites only. Chrome will ask for access to each site you add. Trace data stays in your browser.</div>
+
+    <h2>Added websites</h2>
+    <ul id="custom-sites" class="site-list"></ul>
+    <form id="add-form">
+      <input id="site-input" type="text" autocomplete="url" placeholder="https://outsystems.example.com" aria-label="OutSystems website address" required>
+      <button id="add-button" type="submit">Add website</button>
+    </form>
+    <div id="status" role="status" aria-live="polite"></div>
+    <p>After adding a site, reload the open integration page to show the button.</p>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
